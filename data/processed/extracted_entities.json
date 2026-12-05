@@ -1,0 +1,2533 @@
+[
+    {
+        "disease": "Asthma",
+        "symptoms": [
+            {
+                "name": "Wheezing",
+                "evidence": "This can cause wheezing, coughing , and tightness in your chest."
+            },
+            {
+                "name": "Coughing",
+                "evidence": "This can cause wheezing, coughing , and tightness in your chest."
+            },
+            {
+                "name": "Tightness in your chest",
+                "evidence": "This can cause wheezing, coughing , and tightness in your chest."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "What is asthma?"
+    },
+    {
+        "disease": "Asthma",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Genetics",
+                "evidence": "Genetics and your environment likely play a role in who gets asthma."
+            },
+            {
+                "name": "Environment",
+                "evidence": "Genetics and your environment likely play a role in who gets asthma."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "What causes asthma?"
+    },
+    {
+        "disease": "Asthma",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "exposure to secondhand smoke",
+                "evidence": "Being exposed to secondhand smoke when your mother is pregnant with you or when you are a small child."
+            },
+            {
+                "name": "exposure to chemical irritants",
+                "evidence": "Being exposed to certain substances at work , such as chemical irritants or industrial dusts."
+            },
+            {
+                "name": "exposure to industrial dusts",
+                "evidence": "Being exposed to certain substances at work , such as chemical irritants or industrial dusts."
+            },
+            {
+                "name": "genetics and family history",
+                "evidence": "Genetics and family history. You are more likely to have asthma if one of your parents has it, especially if it's your mother."
+            },
+            {
+                "name": "race or ethnicity",
+                "evidence": "Race or ethnicity. Black and African Americans and Puerto Ricans are at higher risk of asthma than people of other races or ethnicities."
+            },
+            {
+                "name": "obesity",
+                "evidence": "Having other diseases or conditions such as obesity and allergies ."
+            },
+            {
+                "name": "allergies",
+                "evidence": "Having other diseases or conditions such as obesity and allergies ."
+            },
+            {
+                "name": "viral respiratory infections",
+                "evidence": "Often having viral respiratory infections as a young child."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "Who is at risk for asthma?"
+    },
+    {
+        "disease": "Asthma",
+        "symptoms": [
+            {
+                "name": "Chest tightness",
+                "evidence": "Chest tightness"
+            },
+            {
+                "name": "Coughing",
+                "evidence": "Coughing, especially at night or early morning"
+            },
+            {
+                "name": "Shortness of breath",
+                "evidence": "Shortness of breath"
+            },
+            {
+                "name": "Wheezing",
+                "evidence": "Wheezing, which causes a whistling sound when you breathe out"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "treatment",
+                "evidence": "you may need a change in your treatment."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "What are the symptoms of asthma?"
+    },
+    {
+        "disease": "Asthma",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "Physical exam",
+                "evidence": "Physical exam."
+            },
+            {
+                "name": "Medical history",
+                "evidence": "Medical history."
+            },
+            {
+                "name": "Lung function tests",
+                "evidence": "Lung function tests , including spirometry, to test how well your lungs work."
+            },
+            {
+                "name": "Spirometry",
+                "evidence": "Lung function tests , including spirometry, to test how well your lungs work."
+            },
+            {
+                "name": "Peak expiratory flow (PEF) tests",
+                "evidence": "Peak expiratory flow (PEF) tests to measure how fast you can blow air out using maximum effort"
+            },
+            {
+                "name": "Fractional exhaled nitric oxide (FeNO) tests",
+                "evidence": "Fractional exhaled nitric oxide (FeNO) tests to measure levels of nitric oxide in your breath when you breathe out."
+            },
+            {
+                "name": "Allergy skin tests",
+                "evidence": "Allergy skin or blood tests, if you have a history of allergies."
+            },
+            {
+                "name": "Blood tests",
+                "evidence": "Allergy skin or blood tests, if you have a history of allergies."
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "How is asthma diagnosed?"
+    },
+    {
+        "disease": "Asthma",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Strategies to avoid triggers",
+                "evidence": "Strategies to avoid triggers."
+            },
+            {
+                "name": "Short-term relief medicines",
+                "evidence": "Short-term relief medicines, also called quick-relief medicines."
+            },
+            {
+                "name": "Control medicines",
+                "evidence": "Control medicines."
+            },
+            {
+                "name": "bronchial thermoplasty",
+                "evidence": "bronchial thermoplasty."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "section": "What are the treatments for asthma?"
+    },
+    {
+        "disease": "Chronic Kidney Disease",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Diabetes",
+                "evidence": "Diabetes and high blood pressure are the most common causes of CKD."
+            },
+            {
+                "name": "High blood pressure",
+                "evidence": "Diabetes and high blood pressure are the most common causes of CKD."
+            }
+        ],
+        "complications": [
+            {
+                "name": "Kidney failure",
+                "evidence": "Sometimes it can lead to kidney failure ."
+            }
+        ],
+        "tests": [
+            {
+                "name": "Blood tests",
+                "evidence": "Blood and urine tests are the only way to know if you have kidney disease."
+            },
+            {
+                "name": "Urine tests",
+                "evidence": "Blood and urine tests are the only way to know if you have kidney disease."
+            }
+        ],
+        "treatments": [
+            {
+                "name": "Medicines to lower blood pressure",
+                "evidence": "They include medicines to lower blood pressure , control blood sugar , and lower cholesterol ."
+            },
+            {
+                "name": "Medicines to control blood sugar",
+                "evidence": "They include medicines to lower blood pressure , control blood sugar , and lower cholesterol ."
+            },
+            {
+                "name": "Medicines to lower cholesterol",
+                "evidence": "They include medicines to lower blood pressure , control blood sugar , and lower cholesterol ."
+            },
+            {
+                "name": "Dialysis",
+                "evidence": "If your kidneys fail, you will need dialysis or a kidney transplantation ."
+            },
+            {
+                "name": "Kidney transplantation",
+                "evidence": "If your kidneys fail, you will need dialysis or a kidney transplantation ."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/chronickidneydisease.html",
+        "section": "Introduction"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "What is COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "What are the types of COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "cigarette smoke",
+                "evidence": "In the United States, cigarette smoke is the main cause."
+            },
+            {
+                "name": "pipe, cigar, and other types of tobacco smoke",
+                "evidence": "Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them."
+            },
+            {
+                "name": "secondhand smoke",
+                "evidence": "These include secondhand smoke , air pollution , and chemical fumes or dusts from the environment or workplace."
+            },
+            {
+                "name": "air pollution",
+                "evidence": "These include secondhand smoke , air pollution , and chemical fumes or dusts from the environment or workplace."
+            },
+            {
+                "name": "chemical fumes or dusts from the environment or workplace",
+                "evidence": "These include secondhand smoke , air pollution , and chemical fumes or dusts from the environment or workplace."
+            },
+            {
+                "name": "alpha-1 antitrypsin deficiency",
+                "evidence": "Rarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing COPD."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "What causes COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Smoking",
+                "evidence": "Smoking. This is the main risk factor."
+            },
+            {
+                "name": "Long-term exposure to other lung irritants",
+                "evidence": "Long-term exposure to other lung irritants , such as secondhand smoke, air pollution, and chemical fumes and dusts from the environment or workplace."
+            },
+            {
+                "name": "Age",
+                "evidence": "Age. Most people who have COPD are at least 40 years old when their symptoms begin."
+            },
+            {
+                "name": "Genetics",
+                "evidence": "Genetics. This includes alpha-1 antitrypsin deficiency, which is a genetic condition. Also, smokers who get COPD are more likely to get it if they have a family history of COPD."
+            },
+            {
+                "name": "Asthma",
+                "evidence": "Asthma. People who have asthma have more risk of developing COPD than people who don't have asthma."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "Who is more likely to develop COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [
+            {
+                "name": "Frequent coughing",
+                "evidence": "Frequent coughing or a cough that produces a lot of mucus"
+            },
+            {
+                "name": "Cough that produces a lot of mucus",
+                "evidence": "Frequent coughing or a cough that produces a lot of mucus"
+            },
+            {
+                "name": "Wheezing",
+                "evidence": "Wheezing  or a whistling or squeaky sound when you breathe"
+            },
+            {
+                "name": "Shortness of breath",
+                "evidence": "Shortness of breath, especially with physical activity"
+            },
+            {
+                "name": "Tightness in your chest",
+                "evidence": "Tightness in your chest"
+            },
+            {
+                "name": "Fatigue",
+                "evidence": "Fatigue"
+            },
+            {
+                "name": "Weight loss",
+                "evidence": "COPD can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, and legs."
+            },
+            {
+                "name": "Weakness in your lower muscles",
+                "evidence": "COPD can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, and legs."
+            },
+            {
+                "name": "Swelling in your ankles, feet, and legs",
+                "evidence": "COPD can cause weight loss, weakness in your lower muscles, and swelling in your ankles, feet, and legs."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "What are the symptoms of COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "smoking",
+                "evidence": "Ask if you have ever smoked or been exposed to secondhand smoke and other lung irritants"
+            },
+            {
+                "name": "secondhand smoke",
+                "evidence": "Ask if you have ever smoked or been exposed to secondhand smoke and other lung irritants"
+            },
+            {
+                "name": "lung irritants",
+                "evidence": "Ask if you have ever smoked or been exposed to secondhand smoke and other lung irritants"
+            }
+        ],
+        "complications": [],
+        "tests": [
+            {
+                "name": "lung function tests",
+                "evidence": "Order various tests, such as lung function tests"
+            },
+            {
+                "name": "chest x-ray",
+                "evidence": "a chest x-ray"
+            },
+            {
+                "name": "CT scan",
+                "evidence": "or a CT scan"
+            },
+            {
+                "name": "blood tests",
+                "evidence": "Order blood tests"
+            },
+            {
+                "name": "arterial blood gas test",
+                "evidence": "an arterial blood gas test"
+            },
+            {
+                "name": "alpha-1 antitrypsin test",
+                "evidence": "an alpha-1 antitrypsin test"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "How is COPD diagnosed?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [
+            {
+                "name": "trouble catching your breath or talking",
+                "evidence": "trouble catching your breath or talking"
+            },
+            {
+                "name": "fever",
+                "evidence": "fever"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Quitting smoking",
+                "evidence": "Quitting smoking if you are a smoker."
+            },
+            {
+                "name": "Avoiding secondhand smoke and places where you might breathe in other lung irritants",
+                "evidence": "Avoiding secondhand smoke and places where you might breathe in other lung irritants."
+            },
+            {
+                "name": "Following an eating plan that meets your nutritional needs",
+                "evidence": "Following an eating plan that meets your nutritional needs."
+            },
+            {
+                "name": "Increasing your physical activity as your condition allows",
+                "evidence": "Increasing your physical activity as your condition allows."
+            },
+            {
+                "name": "Bronchodilators",
+                "evidence": "Bronchodilators, which relax the muscles around your airways."
+            },
+            {
+                "name": "steroids",
+                "evidence": "steroids to reduce inflammation."
+            },
+            {
+                "name": "Vaccines for the flu and pneumococcal pneumonia",
+                "evidence": "Vaccines for the flu and pneumococcal pneumonia"
+            },
+            {
+                "name": "Antibiotics",
+                "evidence": "Antibiotics if you get a bacterial lung infection."
+            },
+            {
+                "name": "Biologics",
+                "evidence": "Biologics, which are a type of medicine made from living sources, such as cells, tissues, and proteins."
+            },
+            {
+                "name": "Oxygen therapy",
+                "evidence": "Oxygen therapy , if you have severe COPD and low levels of oxygen in your blood."
+            },
+            {
+                "name": "Pulmonary rehabilitation",
+                "evidence": "Pulmonary rehabilitation , which is a program that helps improve the well-being of people who have chronic breathing problems."
+            },
+            {
+                "name": "An exercise program",
+                "evidence": "An exercise program"
+            },
+            {
+                "name": "Disease management training",
+                "evidence": "Disease management training"
+            },
+            {
+                "name": "Nutritional counseling",
+                "evidence": "Nutritional counseling"
+            },
+            {
+                "name": "Psychological counseling",
+                "evidence": "Psychological counseling"
+            },
+            {
+                "name": "Remove damaged lung tissue",
+                "evidence": "Remove damaged lung tissue."
+            },
+            {
+                "name": "Remove large air spaces (bullae)",
+                "evidence": "Remove large air spaces (bullae) that can form when air sacs are destroyed."
+            },
+            {
+                "name": "lung transplant",
+                "evidence": "lung transplant"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "What are the treatments for COPD?"
+    },
+    {
+        "disease": "COPD",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "smoking",
+                "evidence": "Since smoking causes most cases of COPD"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "not to smoke",
+                "evidence": "the best way to prevent it is not to smoke"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/copd.html",
+        "section": "Can COPD be prevented?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What is coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What causes coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What are the types of coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "diet high in saturated fat",
+                "evidence": "Eat a diet high in saturated fat"
+            },
+            {
+                "name": "smoking or using tobacco products",
+                "evidence": "Smoke or use tobacco products"
+            },
+            {
+                "name": "physical inactivity",
+                "evidence": "Are not physically active"
+            },
+            {
+                "name": "overweight or obesity",
+                "evidence": "Are overweight or have obesity"
+            },
+            {
+                "name": "high blood pressure",
+                "evidence": "Have high blood pressure"
+            },
+            {
+                "name": "high cholesterol",
+                "evidence": "high cholesterol"
+            },
+            {
+                "name": "diabetes",
+                "evidence": "high blood glucose ( diabetes )"
+            },
+            {
+                "name": "family history of heart disease",
+                "evidence": "Have a family history of heart disease, especially in a parent or sibling who had it before age 50"
+            },
+            {
+                "name": "advancing age",
+                "evidence": "Are getting older, especially men, who tend to develop CAD earlier in life than women"
+            }
+        ],
+        "complications": [],
+        "tests": [
+            {
+                "name": "risk calculator",
+                "evidence": "Your health care provider may use a risk calculator to estimate your chance of having a heart attack or stroke in the next 10 years."
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "Who is more likely to have coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [
+            {
+                "name": "Chest pain",
+                "evidence": "Chest pain , pressure, tightness, or discomfort that may spread to your neck, jaw, shoulder, or arm"
+            },
+            {
+                "name": "Chest pressure",
+                "evidence": "Chest pain , pressure, tightness, or discomfort that may spread to your neck, jaw, shoulder, or arm"
+            },
+            {
+                "name": "Chest tightness",
+                "evidence": "Chest pain , pressure, tightness, or discomfort that may spread to your neck, jaw, shoulder, or arm"
+            },
+            {
+                "name": "Chest discomfort",
+                "evidence": "Chest pain , pressure, tightness, or discomfort that may spread to your neck, jaw, shoulder, or arm"
+            },
+            {
+                "name": "Shortness of breath",
+                "evidence": "Shortness of breath"
+            },
+            {
+                "name": "Feeling unusually fatigued",
+                "evidence": "Feeling unusually fatigued"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "heart attack",
+                "evidence": "Others do not know they have CAD until they have a heart attack or their heart suddenly stops beating ( cardiac arrest )."
+            },
+            {
+                "name": "cardiac arrest",
+                "evidence": "Others do not know they have CAD until they have a heart attack or their heart suddenly stops beating ( cardiac arrest )."
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What are symptoms of coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "Angina",
+                "evidence": "Angina , which is chest pain or discomfort caused by reduced blood flow to your heart"
+            },
+            {
+                "name": "Heart attack",
+                "evidence": "Heart attack, which occurs when a blood clot suddenly blocks blood flow to part of your heart, causing permanent damage to your heart muscle"
+            },
+            {
+                "name": "Heart failure",
+                "evidence": "Heart failure , which occurs when your heart can't pump enough blood to meet your body's needs"
+            },
+            {
+                "name": "Arrhythmia",
+                "evidence": "Arrhythmia , which is a problem with the rate or rhythm of your heartbeat"
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What other problems does coronary artery disease cause?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [
+            {
+                "name": "symptoms",
+                "evidence": "Ask about your symptoms"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "physical exam",
+                "evidence": "Do a physical exam, including checking your blood pressure"
+            },
+            {
+                "name": "blood pressure check",
+                "evidence": "checking your blood pressure"
+            },
+            {
+                "name": "blood tests",
+                "evidence": "Order blood tests, including checking your cholesterol and blood glucose"
+            },
+            {
+                "name": "cholesterol check",
+                "evidence": "checking your cholesterol"
+            },
+            {
+                "name": "blood glucose check",
+                "evidence": "blood glucose"
+            },
+            {
+                "name": "heart health tests",
+                "evidence": "Order heart health tests"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "How is coronary artery disease diagnosed?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Heart-healthy lifestyle changes",
+                "evidence": "Heart-healthy lifestyle changes , such as eating a heart-healthy diet, being more active, and quitting smoking"
+            },
+            {
+                "name": "Medicines",
+                "evidence": "Medicines to lower blood pressure , reduce cholesterol , control blood glucose , or prevent blood clots"
+            },
+            {
+                "name": "Procedures or surgery",
+                "evidence": "Procedures or surgery , such as angioplasty or coronary artery bypass grafting (CABG) , to open or bypass blocked arteries"
+            },
+            {
+                "name": "Cardiac rehabilitation",
+                "evidence": "Cardiac rehabilitation , to improve your quality of life and help prevent future heart problems"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "What are the treatments for coronary artery disease?"
+    },
+    {
+        "disease": "Coronary Artery Disease",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "managing risk factors",
+                "evidence": "managing risk factors"
+            },
+            {
+                "name": "making healthy lifestyle choices",
+                "evidence": "making healthy lifestyle choices"
+            },
+            {
+                "name": "Choosing heart-healthy foods",
+                "evidence": "Choosing heart-healthy foods"
+            },
+            {
+                "name": "Being physically active on a regular basis",
+                "evidence": "Being physically active on a regular basis"
+            },
+            {
+                "name": "Reaching or maintaining a healthy weight",
+                "evidence": "Reaching or maintaining a healthy weight"
+            },
+            {
+                "name": "Not smoking and avoiding secondhand smoke",
+                "evidence": "Not smoking and avoiding secondhand smoke"
+            },
+            {
+                "name": "Limiting alcohol",
+                "evidence": "Limiting alcohol"
+            },
+            {
+                "name": "Managing stress",
+                "evidence": "Managing stress"
+            },
+            {
+                "name": "Getting enough good-quality sleep",
+                "evidence": "Getting enough good-quality sleep"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/coronaryarterydisease.html",
+        "section": "Can coronary artery disease be prevented?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "take steps to manage your diabetes",
+                "evidence": "you can take steps to manage your diabetes and try to prevent these health problems"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "What is type 2 diabetes?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Being overweight or having obesity",
+                "evidence": "Being overweight or having obesity"
+            },
+            {
+                "name": "Not being physically active",
+                "evidence": "Not being physically active"
+            },
+            {
+                "name": "Genetics and family history",
+                "evidence": "Genetics and family history"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "What causes type 2 diabetes?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Age over 45",
+                "evidence": "Are over age 45."
+            },
+            {
+                "name": "Prediabetes",
+                "evidence": "Have prediabetes , which means that your blood glucose is high for you but not high enough to be called diabetes"
+            },
+            {
+                "name": "Diabetes in pregnancy",
+                "evidence": "Had diabetes in pregnancy"
+            },
+            {
+                "name": "Giving birth to a baby weighing 9 pounds or more",
+                "evidence": "gave birth to a baby weighing 9 pounds or more."
+            },
+            {
+                "name": "Family history of diabetes",
+                "evidence": "Have a family history of diabetes"
+            },
+            {
+                "name": "Overweight or obesity",
+                "evidence": "Are overweight or have obesity"
+            },
+            {
+                "name": "Black or African American, Hispanic/Latino, American Indian, Asian American, or Pacific Islander ethnicity/race",
+                "evidence": "Are Black or African American, Hispanic/Latino, American Indian, Asian American, or Pacific Islander"
+            },
+            {
+                "name": "Physical inactivity",
+                "evidence": "Are not physically active"
+            },
+            {
+                "name": "High blood pressure",
+                "evidence": "Have other conditions such as high blood pressure"
+            },
+            {
+                "name": "Heart disease",
+                "evidence": "heart disease"
+            },
+            {
+                "name": "Stroke",
+                "evidence": "stroke"
+            },
+            {
+                "name": "Polycystic ovary syndrome",
+                "evidence": "polycystic ovary syndrome (PCOS)"
+            },
+            {
+                "name": "Depression",
+                "evidence": "depression"
+            },
+            {
+                "name": "Low HDL cholesterol",
+                "evidence": "Have low HDL (good) cholesterol"
+            },
+            {
+                "name": "High triglycerides",
+                "evidence": "high triglycerides"
+            },
+            {
+                "name": "Acanthosis nigricans",
+                "evidence": "Have acanthosis nigricans - dark, thick, and velvety skin around your neck or armpits"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "Who is at risk for type 2 diabetes?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [
+            {
+                "name": "Increased thirst",
+                "evidence": "Increased thirst and urination"
+            },
+            {
+                "name": "Increased urination",
+                "evidence": "Increased thirst and urination"
+            },
+            {
+                "name": "Increased hunger",
+                "evidence": "Increased hunger"
+            },
+            {
+                "name": "Feeling tired",
+                "evidence": "Feeling tired"
+            },
+            {
+                "name": "Blurred vision",
+                "evidence": "Blurred vision"
+            },
+            {
+                "name": "Numbness or tingling in the feet or hands",
+                "evidence": "Numbness or tingling in the feet or hands"
+            },
+            {
+                "name": "Sores that do not heal",
+                "evidence": "Sores that do not heal"
+            },
+            {
+                "name": "Unexplained weight loss",
+                "evidence": "Unexplained weight loss"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "What are the symptoms of type 2 diabetes?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [
+            {
+                "name": "diabetes symptoms",
+                "evidence": "This test is used when you have diabetes symptoms and the provider does not want to wait for you to fast before having the test."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "A1C test",
+                "evidence": "A1C test , which measures your average blood glucose level over the past 3 months."
+            },
+            {
+                "name": "Fasting plasma glucose (FPG) test",
+                "evidence": "Fasting plasma glucose (FPG) test, which measures your current blood glucose level."
+            },
+            {
+                "name": "Random plasma glucose (RPG) test",
+                "evidence": "Random plasma glucose (RPG) test, which measures your current blood glucose level."
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "How is type 2 diabetes diagnosed?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "overweight",
+                "evidence": "losing weight if you are overweight"
+            },
+            {
+                "name": "condition which raises your risk for type 2 diabetes",
+                "evidence": "If you have a condition which raises your risk for type 2 diabetes"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "losing weight",
+                "evidence": "losing weight if you are overweight"
+            },
+            {
+                "name": "eating fewer calories",
+                "evidence": "eating fewer calories"
+            },
+            {
+                "name": "being more physically active",
+                "evidence": "being more physically active"
+            },
+            {
+                "name": "managing that condition",
+                "evidence": "managing that condition may lower your risk of getting type 2 diabetes"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "Can type 2 diabetes be prevented?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "What is heart failure?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "right-sided heart failure",
+                "evidence": "Over time, left-sided heart failure can lead to right-sided heart failure."
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "What causes heart failure?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Age 65 or older",
+                "evidence": "You're 65 years old or older."
+            },
+            {
+                "name": "Family history of heart failure",
+                "evidence": "Your family health history includes relatives who have or have had heart failure."
+            },
+            {
+                "name": "Genetic changes affecting heart tissue",
+                "evidence": "You have changes in your genes that affect your heart tissue."
+            },
+            {
+                "name": "Smoking",
+                "evidence": "Smoking"
+            },
+            {
+                "name": "Diet high in fat, cholesterol, and sodium",
+                "evidence": "Eating foods high in fat , cholesterol , and sodium (salt)"
+            },
+            {
+                "name": "Inactive lifestyle",
+                "evidence": "Having an inactive lifestyle"
+            },
+            {
+                "name": "Alcohol use disorder",
+                "evidence": "Alcohol use disorder (AUD)"
+            },
+            {
+                "name": "Illegal drug use",
+                "evidence": "Illegal drug use"
+            },
+            {
+                "name": "Heart or blood vessel conditions",
+                "evidence": "Any heart or blood vessel conditions, including high blood pressure"
+            },
+            {
+                "name": "High blood pressure",
+                "evidence": "high blood pressure"
+            },
+            {
+                "name": "Serious lung diseases",
+                "evidence": "Serious lung diseases"
+            },
+            {
+                "name": "Infection",
+                "evidence": "Infection, such as HIV or COVID-19"
+            },
+            {
+                "name": "Obesity",
+                "evidence": "Obesity"
+            },
+            {
+                "name": "Diabetes",
+                "evidence": "Diabetes"
+            },
+            {
+                "name": "Sleep apnea",
+                "evidence": "Sleep apnea"
+            },
+            {
+                "name": "Chronic kidney disease",
+                "evidence": "Chronic kidney disease"
+            },
+            {
+                "name": "Anemia",
+                "evidence": "Anemia"
+            },
+            {
+                "name": "Thyroid disease",
+                "evidence": "Thyroid disease"
+            },
+            {
+                "name": "Iron overload disease",
+                "evidence": "Iron overload disease"
+            },
+            {
+                "name": "Cancer treatments",
+                "evidence": "Cancer treatments that can harm your heart, such as radiation and chemotherapy"
+            },
+            {
+                "name": "African American race",
+                "evidence": "You are African American."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "Who is more likely to develop heart failure?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [
+            {
+                "name": "Feeling short of breath",
+                "evidence": "Feeling short of breath (like you can't get enough air) when you do things like climbing stairs."
+            },
+            {
+                "name": "Fatigue",
+                "evidence": "Fatigue or weakness even after rest."
+            },
+            {
+                "name": "Weakness",
+                "evidence": "Fatigue or weakness even after rest."
+            },
+            {
+                "name": "Coughing",
+                "evidence": "Coughing ."
+            },
+            {
+                "name": "Swelling",
+                "evidence": "Swelling and weight gain from fluid in your ankles, lower legs, or abdomen (belly)."
+            },
+            {
+                "name": "Weight gain",
+                "evidence": "Swelling and weight gain from fluid in your ankles, lower legs, or abdomen (belly)."
+            },
+            {
+                "name": "Difficulty sleeping when lying flat",
+                "evidence": "Difficulty sleeping when lying flat."
+            },
+            {
+                "name": "Nausea",
+                "evidence": "Nausea and loss of appetite."
+            },
+            {
+                "name": "Loss of appetite",
+                "evidence": "Nausea and loss of appetite."
+            },
+            {
+                "name": "Swelling in the veins of your neck",
+                "evidence": "Swelling in the veins of your neck."
+            },
+            {
+                "name": "Needing to urinate often",
+                "evidence": "Needing to urinate (pee) often ."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "What are the symptoms of heart failure?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "Breathing problems",
+                "evidence": "Breathing problems from fluid in and around your lungs (also called congestive heart failure)"
+            },
+            {
+                "name": "Kidney damage",
+                "evidence": "Kidney or liver damage , including cirrhosis"
+            },
+            {
+                "name": "Liver damage",
+                "evidence": "Kidney or liver damage , including cirrhosis"
+            },
+            {
+                "name": "Cirrhosis",
+                "evidence": "Kidney or liver damage , including cirrhosis"
+            },
+            {
+                "name": "Malnutrition",
+                "evidence": "Malnutrition if fluid buildup makes eating uncomfortable or if your stomach doesn't get enough blood flow to digest food properly"
+            },
+            {
+                "name": "Irregular heartbeat",
+                "evidence": "Other heart conditions , such as irregular heartbeat and sudden cardiac arrest"
+            },
+            {
+                "name": "Sudden cardiac arrest",
+                "evidence": "Other heart conditions , such as irregular heartbeat and sudden cardiac arrest"
+            },
+            {
+                "name": "Pulmonary hypertension",
+                "evidence": "Pulmonary hypertension"
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "What other problems does heart failure cause?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [
+            {
+                "name": "symptoms",
+                "evidence": "Ask about your medical history , including your symptoms"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "heart tests",
+                "evidence": "Likely run heart tests and blood tests"
+            },
+            {
+                "name": "blood tests",
+                "evidence": "Likely run heart tests and blood tests"
+            },
+            {
+                "name": "brain natriuretic peptide test",
+                "evidence": "including a brain natriuretic peptide (BNP) test"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "How is heart failure diagnosed?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Taking medicine",
+                "evidence": "Taking medicine"
+            },
+            {
+                "name": "Eating less sodium and drinking less liquid",
+                "evidence": "Eating less sodium and drinking less liquid to control fluid buildup"
+            },
+            {
+                "name": "Quitting smoking",
+                "evidence": "quitting smoking"
+            },
+            {
+                "name": "Managing stress",
+                "evidence": "managing stress"
+            },
+            {
+                "name": "Physical activity",
+                "evidence": "getting as much physical activity as your provider recommends"
+            },
+            {
+                "name": "Treating conditions that may make heart failure worse",
+                "evidence": "Treating any conditions that may make heart failure worse"
+            },
+            {
+                "name": "Heart surgery",
+                "evidence": "You may need heart surgery if"
+            },
+            {
+                "name": "Implantable cardioverter defibrillator",
+                "evidence": "An implantable cardioverter defibrillator."
+            },
+            {
+                "name": "Biventricular pacemaker",
+                "evidence": "A biventricular pacemaker (cardiac resynchronization therapy)."
+            },
+            {
+                "name": "Mechanical heart pump",
+                "evidence": "A mechanical heart pump (a ventricular assist device (VAD) or a total artificial heart)."
+            },
+            {
+                "name": "Heart transplant",
+                "evidence": "Your heart doctor recommends a heart transplant because your heart failure is life-threatening and nothing else is helping."
+            },
+            {
+                "name": "Cardiac rehabilitation program",
+                "evidence": "Your provider may suggest a cardiac rehabilitation program to help you learn how to manage your condition."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "What are the treatments for heart failure?"
+    },
+    {
+        "disease": "Heart Failure",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "health conditions that increase your risk of developing heart failure",
+                "evidence": "manage any health conditions that increase your risk of developing heart failure"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Work with your provider to manage any health conditions",
+                "evidence": "Work with your provider to manage any health conditions that increase your risk of developing heart failure"
+            },
+            {
+                "name": "Make healthy changes in your eating, exercise, and other daily habits",
+                "evidence": "Make healthy changes in your eating, exercise, and other daily habits to help prevent heart disease"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/heartfailure.html",
+        "section": "Can heart failure be prevented?"
+    },
+    {
+        "disease": "High Blood Pressure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/highbloodpressure.html",
+        "section": "What is blood pressure?"
+    },
+    {
+        "disease": "High Blood Pressure",
+        "symptoms": [
+            {
+                "name": "no symptoms",
+                "evidence": "High blood pressure usually has no symptoms."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "blood pressure checks",
+                "evidence": "get regular blood pressure checks from your health care provider"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/highbloodpressure.html",
+        "section": "How is high blood pressure diagnosed?"
+    },
+    {
+        "disease": "High Blood Pressure",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "getting older",
+                "evidence": "it develops over time as you get older."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "treat that condition",
+                "evidence": "It usually gets better after you treat that condition"
+            },
+            {
+                "name": "stop taking the medicines",
+                "evidence": "or stop taking the medicines that are causing it."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/highbloodpressure.html",
+        "section": "What are the different types of high blood pressure?"
+    },
+    {
+        "disease": "High Blood Pressure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "heart attack",
+                "evidence": "heart attack"
+            },
+            {
+                "name": "stroke",
+                "evidence": "stroke"
+            },
+            {
+                "name": "heart failure",
+                "evidence": "heart failure"
+            },
+            {
+                "name": "kidney failure",
+                "evidence": "kidney failure"
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/highbloodpressure.html",
+        "section": "Why do I need to worry about high blood pressure?"
+    },
+    {
+        "disease": "High Blood Pressure",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "heart-healthy lifestyle changes",
+                "evidence": "Treatments for high blood pressure include heart-healthy lifestyle changes and medicines ."
+            },
+            {
+                "name": "medicines",
+                "evidence": "Treatments for high blood pressure include heart-healthy lifestyle changes and medicines ."
+            },
+            {
+                "name": "heart-healthy eating",
+                "evidence": "These changes, such as heart-healthy eating and exercise, can be very effective."
+            },
+            {
+                "name": "exercise",
+                "evidence": "These changes, such as heart-healthy eating and exercise, can be very effective."
+            },
+            {
+                "name": "medicine",
+                "evidence": "Then you may need to take medicine."
+            },
+            {
+                "name": "blood pressure medicines",
+                "evidence": "There are different types of blood pressure medicines."
+            },
+            {
+                "name": "treating that condition",
+                "evidence": "If your high blood pressure is caused by another medical condition or medicine, treating that condition or stopping the medicine may lower your blood pressure."
+            },
+            {
+                "name": "stopping the medicine",
+                "evidence": "If your high blood pressure is caused by another medical condition or medicine, treating that condition or stopping the medicine may lower your blood pressure."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/highbloodpressure.html",
+        "section": "What are the treatments for high blood pressure?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "treatments",
+                "evidence": "But there are treatments that can help."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "What is hypothyroidism?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Hashimoto's disease",
+                "evidence": "Hashimoto's disease, an autoimmune disorder where your immune system attacks your thyroid."
+            },
+            {
+                "name": "Thyroiditis",
+                "evidence": "Thyroiditis, inflammation of the thyroid"
+            },
+            {
+                "name": "Congenital hypothyroidism",
+                "evidence": "Congenital hypothyroidism, hypothyroidism that is present at birth"
+            },
+            {
+                "name": "Surgical removal of part or all of the thyroid",
+                "evidence": "Surgical removal of part or all of the thyroid"
+            },
+            {
+                "name": "Radiation treatment of the thyroid",
+                "evidence": "Radiation treatment of the thyroid"
+            },
+            {
+                "name": "Certain medicines",
+                "evidence": "Certain medicines"
+            },
+            {
+                "name": "Pituitary disease",
+                "evidence": "a pituitary disease"
+            },
+            {
+                "name": "Too much or too little iodine in your diet",
+                "evidence": "too much or too little iodine in your diet"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Surgical removal of part or all of the thyroid",
+                "evidence": "Surgical removal of part or all of the thyroid"
+            },
+            {
+                "name": "Radiation treatment of the thyroid",
+                "evidence": "Radiation treatment of the thyroid"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "What causes hypothyroidism?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Being a woman",
+                "evidence": "Are a woman"
+            },
+            {
+                "name": "Being older than age 60",
+                "evidence": "Are older than age 60"
+            },
+            {
+                "name": "Having had a thyroid problem before, such as a goiter",
+                "evidence": "Have had a thyroid problem before, such as a goiter"
+            },
+            {
+                "name": "Having had surgery to correct a thyroid problem",
+                "evidence": "Have had surgery to correct a thyroid problem"
+            },
+            {
+                "name": "Having received radiation treatment to the thyroid, neck, or chest",
+                "evidence": "Have received radiation treatment to the thyroid, neck, or chest"
+            },
+            {
+                "name": "Having a family history of thyroid disease",
+                "evidence": "Have a family history of thyroid disease"
+            },
+            {
+                "name": "Being pregnant or having had a baby in the past 6 months",
+                "evidence": "Were pregnant or had a baby in the past 6 months"
+            },
+            {
+                "name": "Turner syndrome",
+                "evidence": "Have Turner syndrome , a genetic disorder that affects females"
+            },
+            {
+                "name": "Pernicious anemia",
+                "evidence": "Have pernicious anemia , in which the body cannot make enough healthy red blood cells because it does not have enough vitamin B12"
+            },
+            {
+                "name": "Sjögren's disease",
+                "evidence": "Have Sjögren's disease , a disease that causes dry eyes and mouth"
+            },
+            {
+                "name": "Type 1 diabetes",
+                "evidence": "Have type 1 diabetes"
+            },
+            {
+                "name": "Rheumatoid arthritis",
+                "evidence": "Have rheumatoid arthritis , an autoimmune disease that affects the joints"
+            },
+            {
+                "name": "Lupus",
+                "evidence": "Have lupus , a chronic autoimmune disease"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "Who is at risk for hypothyroidism?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [
+            {
+                "name": "Fatigue",
+                "evidence": "Fatigue"
+            },
+            {
+                "name": "Weight gain",
+                "evidence": "Weight gain"
+            },
+            {
+                "name": "Puffy face",
+                "evidence": "A puffy face"
+            },
+            {
+                "name": "Trouble tolerating cold",
+                "evidence": "Trouble tolerating cold"
+            },
+            {
+                "name": "Joint and muscle pain",
+                "evidence": "Joint and muscle pain"
+            },
+            {
+                "name": "Constipation",
+                "evidence": "Constipation"
+            },
+            {
+                "name": "Dry skin",
+                "evidence": "Dry skin"
+            },
+            {
+                "name": "Dry, thinning hair",
+                "evidence": "Dry, thinning hair"
+            },
+            {
+                "name": "Decreased sweating",
+                "evidence": "Decreased sweating"
+            },
+            {
+                "name": "Heavy or irregular menstrual periods",
+                "evidence": "Heavy or irregular menstrual periods"
+            },
+            {
+                "name": "Fertility problems in women",
+                "evidence": "Fertility problems in women"
+            },
+            {
+                "name": "Depression",
+                "evidence": "Depression"
+            },
+            {
+                "name": "Slowed heart rate",
+                "evidence": "Slowed heart rate"
+            },
+            {
+                "name": "Goiter",
+                "evidence": "Goiter, an enlarged thyroid that may cause your neck to look swollen."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "What are the symptoms of hypothyroidism?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "high cholesterol",
+                "evidence": "Hypothyroidism can contribute to high cholesterol ."
+            },
+            {
+                "name": "myxedema coma",
+                "evidence": "untreated hypothyroidism can cause myxedema coma."
+            },
+            {
+                "name": "premature birth",
+                "evidence": "hypothyroidism can cause complications , such as premature birth"
+            },
+            {
+                "name": "high blood pressure in pregnancy",
+                "evidence": "high blood pressure in pregnancy"
+            },
+            {
+                "name": "miscarriage",
+                "evidence": "miscarriage"
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "What other problems can hypothyroidism cause?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "TSH blood test",
+                "evidence": "TSH"
+            },
+            {
+                "name": "T3 blood test",
+                "evidence": "T3"
+            },
+            {
+                "name": "T4 blood test",
+                "evidence": "T4"
+            },
+            {
+                "name": "thyroid antibody blood test",
+                "evidence": "thyroid antibody  blood tests"
+            },
+            {
+                "name": "thyroid scan",
+                "evidence": "thyroid scan"
+            },
+            {
+                "name": "ultrasound",
+                "evidence": "ultrasound"
+            },
+            {
+                "name": "radioactive iodine uptake test",
+                "evidence": "radioactive iodine uptake test"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "How is hypothyroidism diagnosed?"
+    },
+    {
+        "disease": "Hypothyroidism",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "blood test",
+                "evidence": "About 6 to 8 weeks after you start taking the medicine, you will get a blood test to check your thyroid hormone level."
+            }
+        ],
+        "treatments": [
+            {
+                "name": "medicine",
+                "evidence": "The treatment for hypothyroidism is medicine to replace the hormone that your own thyroid can no longer make."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/hypothyroidism.html",
+        "section": "What are the treatments for hypothyroidism?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "age",
+                "evidence": "your age"
+            },
+            {
+                "name": "overall health",
+                "evidence": "your overall health"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "What is pneumonia?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "chronic health problems",
+                "evidence": "Fungal pneumonia is more common in people who have chronic health problems or weakened immune systems."
+            },
+            {
+                "name": "weakened immune systems",
+                "evidence": "Fungal pneumonia is more common in people who have chronic health problems or weakened immune systems."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "What causes pneumonia?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "Age 2 and under",
+                "evidence": "the risk is higher for children who are age 2 and under and adults age 65 and older"
+            },
+            {
+                "name": "Age 65 and older",
+                "evidence": "the risk is higher for children who are age 2 and under and adults age 65 and older"
+            },
+            {
+                "name": "Exposure to certain chemicals, pollutants, or toxic fumes",
+                "evidence": "Exposure to certain chemicals, pollutants, or toxic fumes"
+            },
+            {
+                "name": "Smoking",
+                "evidence": "smoking"
+            },
+            {
+                "name": "Heavy alcohol use",
+                "evidence": "heavy alcohol use"
+            },
+            {
+                "name": "Malnourishment",
+                "evidence": "malnourishment"
+            },
+            {
+                "name": "Being in a hospital",
+                "evidence": "Being in a hospital, especially if you are in the ICU ."
+            },
+            {
+                "name": "Being in the ICU",
+                "evidence": "especially if you are in the ICU ."
+            },
+            {
+                "name": "Being sedated",
+                "evidence": "Being sedated and/or on a ventilator raises the risk even more."
+            },
+            {
+                "name": "Being on a ventilator",
+                "evidence": "on a ventilator raises the risk even more."
+            },
+            {
+                "name": "Having a lung disease",
+                "evidence": "Having a lung disease"
+            },
+            {
+                "name": "Having a weakened immune system",
+                "evidence": "Having a weakened immune system"
+            },
+            {
+                "name": "Trouble coughing or swallowing",
+                "evidence": "Have trouble coughing or swallowing , from a stroke or other condition"
+            },
+            {
+                "name": "Stroke",
+                "evidence": "from a stroke or other condition"
+            },
+            {
+                "name": "Recently being sick with a cold or the flu",
+                "evidence": "Recently being sick with a cold or the flu"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "Who is at risk for pneumonia?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [
+            {
+                "name": "Fever",
+                "evidence": "Fever"
+            },
+            {
+                "name": "Chills",
+                "evidence": "Chills"
+            },
+            {
+                "name": "Cough",
+                "evidence": "Cough, usually with phlegm (a slimy substance from deep in your lungs)"
+            },
+            {
+                "name": "Shortness of breath",
+                "evidence": "Shortness of breath"
+            },
+            {
+                "name": "Chest pain",
+                "evidence": "Chest pain when you breathe or cough"
+            },
+            {
+                "name": "Nausea",
+                "evidence": "Nausea and/or vomiting"
+            },
+            {
+                "name": "Vomiting",
+                "evidence": "Nausea and/or vomiting"
+            },
+            {
+                "name": "Diarrhea",
+                "evidence": "Diarrhea"
+            },
+            {
+                "name": "Lower than normal temperature",
+                "evidence": "They may even have a lower than normal temperature."
+            },
+            {
+                "name": "Sudden changes in mental awareness",
+                "evidence": "Older adults who have pneumonia sometimes have sudden changes in mental awareness."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "What are the symptoms of pneumonia?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "Bacteremia",
+                "evidence": "Bacteremia, which happens when the bacteria move into the bloodstream."
+            },
+            {
+                "name": "Septic shock",
+                "evidence": "It is serious and can lead to septic shock ."
+            },
+            {
+                "name": "Lung abscesses",
+                "evidence": "Lung abscesses , which are collections of pus in cavities of the lungs"
+            },
+            {
+                "name": "Pleural disorders",
+                "evidence": "Pleural disorders , which are conditions that affect the pleura."
+            },
+            {
+                "name": "Kidney failure",
+                "evidence": "Kidney failure"
+            },
+            {
+                "name": "Respiratory failure",
+                "evidence": "Respiratory failure"
+            }
+        ],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "What other problems can pneumonia cause?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [
+            {
+                "name": "cold or the flu symptoms",
+                "evidence": "it can cause some of the same symptoms as a cold or the flu"
+            }
+        ],
+        "risk_factors": [
+            {
+                "name": "older age",
+                "evidence": "If you are in the hospital, have serious symptoms, are older, or have other health problems, you may also have more tests"
+            },
+            {
+                "name": "other health problems",
+                "evidence": "If you are in the hospital, have serious symptoms, are older, or have other health problems, you may also have more tests"
+            }
+        ],
+        "complications": [
+            {
+                "name": "lung abscesses",
+                "evidence": "It may also show if you have complications such as lung abscesses or pleural effusions."
+            },
+            {
+                "name": "pleural effusions",
+                "evidence": "It may also show if you have complications such as lung abscesses or pleural effusions."
+            }
+        ],
+        "tests": [
+            {
+                "name": "chest x-ray",
+                "evidence": "A chest x-ray"
+            },
+            {
+                "name": "blood tests",
+                "evidence": "Blood tests such as a complete blood count (CBC) to see if your immune system is actively fighting an infection"
+            },
+            {
+                "name": "complete blood count",
+                "evidence": "Blood tests such as a complete blood count (CBC) to see if your immune system is actively fighting an infection"
+            },
+            {
+                "name": "blood culture",
+                "evidence": "A Blood culture to find out whether you have a bacterial infection that has spread to your bloodstream"
+            },
+            {
+                "name": "sputum test",
+                "evidence": "Sputum test, which checks for bacteria in a sample of your sputum (spit) or phlegm"
+            },
+            {
+                "name": "chest CT scan",
+                "evidence": "Chest CT scan to see how much of your lungs is affected."
+            },
+            {
+                "name": "pleural fluid culture",
+                "evidence": "Pleural fluid culture , which checks for bacteria in a fluid sample that was taken from the pleural space"
+            },
+            {
+                "name": "pulse oximetry",
+                "evidence": "Pulse oximetry or blood oxygen level test, to check how much oxygen is in your blood"
+            },
+            {
+                "name": "blood oxygen level test",
+                "evidence": "Pulse oximetry or blood oxygen level test, to check how much oxygen is in your blood"
+            },
+            {
+                "name": "bronchoscopy",
+                "evidence": "Bronchoscopy, a procedure used to look inside your lungs' airways"
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "How is pneumonia diagnosed?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Antibiotics",
+                "evidence": "Antibiotics treat bacterial pneumonia and some types of fungal pneumonia."
+            },
+            {
+                "name": "antiviral medicines",
+                "evidence": "In some cases, your provider may prescribe antiviral medicines for viral pneumonia"
+            },
+            {
+                "name": "Antifungal medicines",
+                "evidence": "Antifungal medicines treat other types of fungal pneumonia"
+            },
+            {
+                "name": "oxygen therapy",
+                "evidence": "While there, you may get additional treatments. For example, if your blood oxygen level is low, you may receive oxygen therapy ."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "What are the treatments for pneumonia?"
+    },
+    {
+        "disease": "Pneumonia",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Vaccines",
+                "evidence": "Vaccines can help prevent pneumonia caused by pneumococcal bacteria or the flu virus ."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/pneumonia.html",
+        "section": "Can pneumonia be prevented?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [
+            {
+                "name": "brain damage",
+                "evidence": "This can cause lasting brain damage"
+            },
+            {
+                "name": "long-term disability",
+                "evidence": "long-term disability"
+            },
+            {
+                "name": "death",
+                "evidence": "or even death."
+            }
+        ],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "Immediate treatment",
+                "evidence": "Immediate treatment may save someone's life and increase the chances for successful rehabilitation and recovery."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "What is a stroke?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "transient ischemic attack",
+                "evidence": "having a TIA puts you at much higher risk of having a stroke."
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "What are the types of stroke?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "High blood pressure",
+                "evidence": "High blood pressure . This is the primary risk factor for a stroke."
+            },
+            {
+                "name": "Diabetes",
+                "evidence": "Diabetes ."
+            },
+            {
+                "name": "Heart diseases",
+                "evidence": "Heart diseases . Atrial fibrillation and other heart diseases can cause blood clots that lead to stroke."
+            },
+            {
+                "name": "Atrial fibrillation",
+                "evidence": "Atrial fibrillation and other heart diseases can cause blood clots that lead to stroke."
+            },
+            {
+                "name": "Smoking",
+                "evidence": "Smoking . When you smoke, you damage your blood vessels and raise your blood pressure."
+            },
+            {
+                "name": "Personal or family history of stroke or TIA",
+                "evidence": "A personal or family history of stroke or TIA"
+            },
+            {
+                "name": "Age",
+                "evidence": "Age. Your risk of stroke increases as you get older."
+            },
+            {
+                "name": "Race and ethnicity",
+                "evidence": "Race and ethnicity. People who are African American or Hispanic have a higher risk of stroke."
+            },
+            {
+                "name": "Alcohol and illegal drug use",
+                "evidence": "Alcohol and illegal drug use"
+            },
+            {
+                "name": "Lack of physical activity",
+                "evidence": "Not getting enough physical activity"
+            },
+            {
+                "name": "High cholesterol",
+                "evidence": "High cholesterol"
+            },
+            {
+                "name": "Unhealthy diet",
+                "evidence": "Unhealthy diet"
+            },
+            {
+                "name": "Obesity",
+                "evidence": "Having obesity"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "Who is at risk for a stroke?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [
+            {
+                "name": "Numbness or weakness of the face, arm, or leg",
+                "evidence": "Sudden numbness or weakness of the face, arm, or leg (especially on one side of the body)"
+            },
+            {
+                "name": "Confusion",
+                "evidence": "Sudden confusion, trouble speaking, or understanding speech"
+            },
+            {
+                "name": "Trouble speaking",
+                "evidence": "Sudden confusion, trouble speaking, or understanding speech"
+            },
+            {
+                "name": "Trouble seeing",
+                "evidence": "Sudden trouble seeing in one or both eyes"
+            },
+            {
+                "name": "Difficulty walking",
+                "evidence": "Sudden difficulty walking, dizziness, loss of balance or coordination"
+            },
+            {
+                "name": "Dizziness",
+                "evidence": "Sudden difficulty walking, dizziness, loss of balance or coordination"
+            },
+            {
+                "name": "Loss of balance or coordination",
+                "evidence": "Sudden difficulty walking, dizziness, loss of balance or coordination"
+            },
+            {
+                "name": "Severe headache",
+                "evidence": "Sudden severe headache with no known cause"
+            },
+            {
+                "name": "Face drooping",
+                "evidence": "F ace drooping on one side when smiling."
+            },
+            {
+                "name": "Arm weakness",
+                "evidence": "A rm weakness occurs when the arms are raised, and one arm drifts downward."
+            },
+            {
+                "name": "Slurred or strange speech",
+                "evidence": "S peech is slurred or strange."
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "F.A.S.T. test",
+                "evidence": "The F.A.S.T. test can help you remember what to look for if you think someone is having a stroke."
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "What are the symptoms of a stroke?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [
+            {
+                "name": "numbness or weakness in your face, arms, and legs",
+                "evidence": "Any numbness or weakness in your face, arms, and legs"
+            },
+            {
+                "name": "trouble speaking and seeing clearly",
+                "evidence": "Any trouble speaking and seeing clearly"
+            }
+        ],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "Diagnostic imaging of the brain",
+                "evidence": "Diagnostic imaging of the brain, such as a CT scan or MRI ."
+            },
+            {
+                "name": "CT scan",
+                "evidence": "Diagnostic imaging of the brain, such as a CT scan or MRI ."
+            },
+            {
+                "name": "MRI",
+                "evidence": "Diagnostic imaging of the brain, such as a CT scan or MRI ."
+            },
+            {
+                "name": "Heart tests",
+                "evidence": "Heart tests , which can help detect heart problems or blood clots that may have led to a stroke."
+            },
+            {
+                "name": "electrocardiogram (EKG)",
+                "evidence": "Possible tests include an electrocardiogram (EKG) and an echocardiography."
+            },
+            {
+                "name": "echocardiography",
+                "evidence": "Possible tests include an electrocardiogram (EKG) and an echocardiography."
+            }
+        ],
+        "treatments": [],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "How are strokes diagnosed?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "medicines",
+                "evidence": "Treatments for stroke include medicines, surgery, and rehabilitation."
+            },
+            {
+                "name": "surgery",
+                "evidence": "Treatments for stroke include medicines, surgery, and rehabilitation."
+            },
+            {
+                "name": "rehabilitation",
+                "evidence": "Treatments for stroke include medicines, surgery, and rehabilitation."
+            },
+            {
+                "name": "Acute treatment",
+                "evidence": "Acute treatment , to try to stop a stroke while it is happening"
+            },
+            {
+                "name": "Post-stroke rehabilitation",
+                "evidence": "Post-stroke rehabilitation , to overcome the disabilities caused by the stroke"
+            },
+            {
+                "name": "Prevention",
+                "evidence": "Prevention , to prevent a first stroke or, if you have already had one, prevent another stroke"
+            },
+            {
+                "name": "tPA",
+                "evidence": "You may get tPA, (tissue plasminogen activator), a medicine to dissolve the blood clot."
+            },
+            {
+                "name": "blood thinner",
+                "evidence": "Or you may get a blood thinner to keep existing clots from getting bigger."
+            },
+            {
+                "name": "procedure to open your blocked carotid artery",
+                "evidence": "If you have carotid artery disease, you may also need a procedure to open your blocked carotid artery."
+            },
+            {
+                "name": "blood pressure medicines",
+                "evidence": "If high blood pressure is the cause of bleeding, you may be given blood pressure medicines ."
+            },
+            {
+                "name": "aneurysm clipping",
+                "evidence": "If an aneurysm is the cause, you may need aneurysm clipping or coil embolization."
+            },
+            {
+                "name": "coil embolization",
+                "evidence": "If an aneurysm is the cause, you may need aneurysm clipping or coil embolization."
+            },
+            {
+                "name": "AVM repair",
+                "evidence": "If an arteriovenous malformation (AVM) is the cause of a stroke, you may need an AVM repair."
+            },
+            {
+                "name": "Surgery",
+                "evidence": "Surgery"
+            },
+            {
+                "name": "Injecting a substance into the blood vessels of the AVM",
+                "evidence": "Injecting a substance into the blood vessels of the AVM to block blood flow"
+            },
+            {
+                "name": "Radiation",
+                "evidence": "Radiation to shrink the blood vessels of the AVM"
+            },
+            {
+                "name": "Stroke rehabilitation",
+                "evidence": "Stroke rehabilitation can help you relearn skills you lost because of the damage."
+            },
+            {
+                "name": "heart-healthy lifestyle changes",
+                "evidence": "Prevention may include heart-healthy lifestyle changes and medicines."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "What are the treatments for stroke?"
+    },
+    {
+        "disease": "Stroke",
+        "symptoms": [],
+        "risk_factors": [
+            {
+                "name": "having had a stroke",
+                "evidence": "If you have already had a stroke or are at risk of having a stroke"
+            },
+            {
+                "name": "risk of having a stroke",
+                "evidence": "If you have already had a stroke or are at risk of having a stroke"
+            }
+        ],
+        "complications": [],
+        "tests": [],
+        "treatments": [
+            {
+                "name": "heart-healthy lifestyle changes",
+                "evidence": "you can make some heart-healthy lifestyle changes to try to prevent a future stroke"
+            },
+            {
+                "name": "Eating a heart-healthy diet",
+                "evidence": "Eating a heart-healthy diet"
+            },
+            {
+                "name": "Aiming for a healthy weight",
+                "evidence": "Aiming for a healthy weight"
+            },
+            {
+                "name": "Managing stress",
+                "evidence": "Managing stress"
+            },
+            {
+                "name": "Getting regular physical activity",
+                "evidence": "Getting regular physical activity"
+            },
+            {
+                "name": "Quitting smoking",
+                "evidence": "Quitting smoking"
+            },
+            {
+                "name": "Managing your blood pressure and cholesterol levels",
+                "evidence": "Managing your blood pressure and cholesterol levels"
+            },
+            {
+                "name": "medicine",
+                "evidence": "you may need medicine to control your risk factors"
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/stroke.html",
+        "section": "Can strokes be prevented?"
+    },
+    {
+        "disease": "Diabetes Type 2",
+        "symptoms": [],
+        "risk_factors": [],
+        "complications": [],
+        "tests": [
+            {
+                "name": "screening tests",
+                "evidence": "Make sure to get your screening tests regularly."
+            }
+        ],
+        "treatments": [
+            {
+                "name": "managing your blood glucose levels",
+                "evidence": "Treatment for type 2 diabetes involves managing your blood glucose levels."
+            },
+            {
+                "name": "healthy lifestyle",
+                "evidence": "Many people are able to do this by living a healthy lifestyle."
+            },
+            {
+                "name": "medicine",
+                "evidence": "Some people may also need to take medicine"
+            },
+            {
+                "name": "healthy eating plan",
+                "evidence": "A healthy lifestyle includes following a healthy eating plan"
+            },
+            {
+                "name": "regular physical activity",
+                "evidence": "getting regular physical activity"
+            },
+            {
+                "name": "oral medicines",
+                "evidence": "Medicines for diabetes include oral medicines"
+            },
+            {
+                "name": "insulin",
+                "evidence": "insulin"
+            },
+            {
+                "name": "other injectable medicines",
+                "evidence": "and other injectable medicines."
+            }
+        ],
+        "source_name": "MedlinePlus",
+        "source_url": "https://medlineplus.gov/diabetestype2.html",
+        "section": "What are the treatments for type 2 diabetes?"
+    }
+]

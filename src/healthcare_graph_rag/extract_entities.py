@@ -20,9 +20,27 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
-results = []
+output_path = Path("data/processed/extracted_entities.json")
 
-for index, document in enumerate(documents, start=1):
+with open(output_path, "r", encoding="utf-8") as file:
+    results = json.load(file)
+
+completed = {
+    (item["disease"], item["section"])
+    for item in results
+}
+
+remaining_documents = [
+    document
+    for document in documents
+    if (document["disease"], document["section"]) not in completed
+]
+
+print("Completed documents:", len(completed))
+print("Remaining documents:", len(remaining_documents))
+
+
+for index, document in enumerate(remaining_documents, start=1):
 
     print(
         f"Processing {index}/{len(documents)}: "
@@ -53,6 +71,10 @@ for index, document in enumerate(documents, start=1):
     10. Do not classify disease attacks or flare-ups as symptoms unless explicitly identified as symptoms.
     11. Do not duplicate the same entity within a category.
     12. Preserve the medical meaning of the source.
+    14. Evidence must be a complete, exact sentence or phrase copied directly from the source document.
+    15. Never use an entity name alone as evidence unless it is an exact, meaningful phrase from the source.
+    16. Do not extract emergency instructions, such as calling emergency services, as treatments.
+    17. Do not paraphrase, shorten, or rewrite evidence.
     """
 
     try:
@@ -67,20 +89,29 @@ for index, document in enumerate(documents, start=1):
 
         result = DiseaseExtraction.model_validate_json(response.text)
 
+        result.disease = document["disease"]
         result.source_name = document["source_name"]
         result.source_url = document["source_url"]
 
-        results.append(result.model_dump())
+        result_data = result.model_dump()
+        result_data["section"] = document["section"]
+
+        results.append(result_data)
+
+        output_path = Path("data/processed/extracted_entities.json")
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        with open(output_path, "w", encoding="utf-8") as file:
+            json.dump(results, file, ensure_ascii=False, indent=4)
 
         print("Extraction successful")
 
     except Exception as error:
         print("Extraction failed:", error)
 
-    time.sleep(2)
+    time.sleep(5)
 
 
-output_path = Path("data/processed/extracted_entities.json")
 output_path.parent.mkdir(parents=True, exist_ok=True)
 
 with open(output_path, "w", encoding="utf-8") as file:
@@ -89,5 +120,30 @@ with open(output_path, "w", encoding="utf-8") as file:
 
 print("\nExtraction completed.")
 print("Successful documents:", len(results))
-print("Failed documents:", len(documents) - len(results))
 print("Output saved to:", output_path)
+
+
+with open(output_path, "r", encoding="utf-8") as file:
+    results = json.load(file)
+
+
+completed = {
+    (item["disease"], item.get("section"))
+    for item in results
+}
+
+failed_documents = [
+    document
+    for document in documents
+    if (document["disease"], document["section"]) not in completed
+]
+
+print("Completed documents:", len(completed))
+print("Remaining documents:", len(failed_documents))
+
+for document in failed_documents:
+    print(
+        document["disease"],
+        "-",
+        document["section"]
+    )
