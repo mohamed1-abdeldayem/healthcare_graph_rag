@@ -6,6 +6,9 @@ from healthcare_graph_rag.schemas import DiseaseExtraction
 import json
 from pathlib import Path
 import time
+from dotenv import load_dotenv
+
+load_dotenv()
 
 input_path = Path("data/processed/extraction_documents.json")
 
