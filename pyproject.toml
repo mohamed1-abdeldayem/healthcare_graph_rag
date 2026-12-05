@@ -1,0 +1,23 @@
+[project]
+name = "healthcare-graph-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mohamed Abdeldayem", email = "mabdeldayem052@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "google-genai>=3.7.0",
+    "lxml>=6.2.1",
+    "pydantic>=2.14.4",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+healthcare-graph-rag = "healthcare_graph_rag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
