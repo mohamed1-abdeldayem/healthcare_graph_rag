@@ -12,7 +12,7 @@ wheels/
 .idea/
 
 # Environment variables
-.env.*
+.env
 
 # Jupyter
 .ipynb_checkpoints/
