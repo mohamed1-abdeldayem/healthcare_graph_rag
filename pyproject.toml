@@ -11,6 +11,7 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "google-genai>=3.7.0",
     "lxml>=6.2.1",
+    "neo4j>=6.4.1",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
