@@ -2,131 +2,88 @@
 
 ## 1. Project Overview
 
-Healthcare Graph RAG is a Retrieval-Augmented Generation (RAG) system that combines **Knowledge Graph Retrieval** and **Vector Search** to retrieve relevant healthcare information from medical documents.
+Healthcare Graph RAG is a Retrieval-Augmented Generation (RAG) system that combines **Knowledge Graph Retrieval** and **Vector Search** to answer healthcare questions from MedlinePlus documents, with supporting evidence and source links.
 
 The system uses:
 
 - **Neo4j** as the Knowledge Graph database.
 - **ChromaDB** as the vector database.
-- **Sentence Transformers** for generating text embeddings.
-- **Gemini API** for understanding and routing user queries.
-- **Python** for implementing the retrieval pipeline.
+- **Sentence Transformers** (`all-MiniLM-L6-v2`) for text embeddings.
+- **Gemini API** for query routing and grounded answer generation.
+- **Streamlit** for a simple web interface.
+- **Python** (managed with `uv`) for the whole pipeline.
 
-The main goal is to support structured and semantic retrieval of healthcare information, while preserving supporting evidence and source references.
+The system retrieves evidence first and only then asks the LLM to explain it. Answers are generated from the retrieved context, not from the model's general knowledge, and source links are attached by the code, never written by the model.
 
-> The current implementation focuses on query understanding and information retrieval. Final LLM-based answer generation is not implemented yet.
+> This is a research prototype. It provides general information only and must not be used for diagnosis or treatment decisions.
 
 ---
 
 ## 2. System Architecture
 
-The current pipeline consists of three main components:
-
-1. Query Router
-2. Graph Retrieval
-3. Vector Retrieval
-
-### Architecture Flow
-
 ```text
-                  User Question
-                       |
-                       v
-                Query Router
-                  (Gemini)
-                       |
-              Intent Classification
-                       |
-          +------------+------------+
-          |                         |
-          v                         v
-    Graph Retrieval           Vector Retrieval
-       (Neo4j)                   (ChromaDB)
-          |                         |
-          v                         v
-    Graph Results              Text Chunks
-          |                         |
-          +------------+------------+
-                       |
-                       v
-                Retrieved Results
+                      User Question
+                           |
+                           v
+                     Query Router
+                       (Gemini)
+                           |
+                  Intent Classification
+                           |
+        +------------+-----+------+--------------+
+        |            |            |              |
+        v            v            v              v
+  Graph Retrieval  Vector    Hybrid Retrieval  Unknown
+     (Neo4j)     (ChromaDB)  (Neo4j + ChromaDB    |
+        |            |         + RRF fusion)      v
+        |            |            |          Out-of-scope
+        +------------+------------+            message
+                     |
+                     v
+          Supporting documents added
+        (comparison / shared-disease only)
+                     |
+                     v
+               Context Builder
+                     |
+                     v
+          Answer Generation (Gemini)
+                     |
+                     v
+            Answer + Source links
 ```
 
-The Query Router determines which retrieval component should handle the question.
+The single entry point for the whole flow is `answer_question()` in `src/pipeline.py`. Both the terminal runner and the web UI use it.
 
 ---
 
-## 3. Implemented Components
+## 3. Components
 
 ### 3.1 Data Preparation and Chunking
 
-Healthcare documents were prepared and divided into smaller text chunks.
-
-Each chunk contains:
-
-- Disease information.
-- Section information.
-- Source URL.
-- Language metadata.
-
-The generated chunks are used to build the vector database.
+Healthcare documents were prepared and divided into smaller text chunks. Each chunk contains disease, section, source URL and language metadata. The chunks are used to build the vector database.
 
 ### 3.2 Vector Retrieval
 
-**File:** `src/vector/vector_search.py`
+**File:** `src/Vector/vector_search.py`
 
-Implemented using:
+Main function: `search_chunks(question, top_k=3)`
 
-- ChromaDB
-- Sentence Transformers
-- `all-MiniLM-L6-v2`
-
-The embedding model converts user questions into vector representations and searches for semantically relevant chunks.
-
-**Main function:**
-
-```python
-search_chunks(question, top_k=3)
-```
-
-Parameters:
-
-- `question`: User query.
-- `top_k`: Maximum number of chunks to retrieve.
-
-Each retrieved result contains:
+Each result:
 
 ```python
 {
     "text": "...",
-    "metadata": {
-        "disease": "...",
-        "section": "...",
-        "url": "..."
-    },
+    "metadata": {"disease": "...", "section": "...", "url": "..."},
     "distance": 0.0
 }
 ```
 
-The distance represents the vector distance between the query and the retrieved chunk. Lower distances indicate closer vector representations.
+Lower distance means a closer match to the question.
 
-### 3.3 Knowledge Graph Construction
+### 3.3 Knowledge Graph
 
-**Database:** Neo4j
-
-The Knowledge Graph represents relationships between healthcare entities.
-
-Main node labels:
-
-- Disease
-- Symptom
-- RiskFactor
-- Complication
-- Test
-- Treatment
-- Source
-
-Main relationships:
+**Database:** Neo4j. Node labels: `Disease`, `Symptom`, `RiskFactor`, `Complication`, `Test`, `Treatment`, `Source`.
 
 | Relationship | Description |
 |---|---|
@@ -135,117 +92,169 @@ Main relationships:
 | MAY_LEAD_TO | Disease may lead to a complication |
 | DIAGNOSED_BY | Disease is diagnosed using a test |
 | MANAGED_WITH | Disease is managed with a treatment |
-| SUPPORTED_BY | Disease is supported by a source |
+| SUPPORTED_BY | Disease information is supported by a source |
 
-Evidence and source information are stored on the relationships where available.
+Evidence, source name, source URL and section are stored on the relationships where available. The graph currently covers 10 diseases: Asthma, COPD, Chronic Kidney Disease, Coronary Artery Disease, Diabetes Type 2, Heart Failure, High Blood Pressure, Hypothyroidism, Pneumonia and Stroke.
 
 ### 3.4 Graph Retrieval
 
 **File:** `src/graph/graph_retrieval.py`
 
-Four retrieval functions have been implemented:
-
-| Function | Purpose |
-|---|---|
-| `retrieve_disease_info(disease_name, relation)` | Retrieves disease information based on a selected relation |
-| `find_shared_diseases(disease_name)` | Finds diseases that share symptoms with a given disease |
-| `compare_diseases(disease1, disease2)` | Compares the symptoms of two diseases |
-
-The retrieval queries return available evidence, source names, source URLs, and section information.
+| Function | Purpose | Returns source URLs |
+|---|---|---|
+| `retrieve_disease_info(disease_name, relation)` | Symptoms, risk factors, complications, tests or treatments of a disease | Yes |
+| `find_shared_diseases(disease_name)` | Diseases sharing symptoms with a given disease | No |
+| `compare_diseases(disease1, disease2)` | Shared and unique symptoms of two diseases | No |
 
 ### 3.5 Query Router
 
-**Files:**
+**Files:** `src/Query_Router/QueryRoute.py`, `src/Query_Router/Query_Route_Schema.py`
 
-- `src/Query_Router/QueryRoute.py`
-- `src/Query_Router/Query_Route_Schema.py`
+Gemini classifies the question and extracts entities into a Pydantic model.
 
-The Query Router uses the Gemini API to classify user questions and extract relevant entities.
-
-It returns structured information using a Pydantic model.
-
-Current supported intents:
-
-| Intent | Retrieval Type | Description |
+| Intent | Retrieval | Description |
 |---|---|---|
-| `disease_info` | Graph | Questions about disease symptoms, risk factors, complications, tests, or treatments |
-| `shared_diseases` | Graph | Questions about diseases sharing symptoms |
-| `disease_comparison` | Graph | Questions comparing two diseases |
-| `semantic_search` | Vector | General healthcare questions requiring semantic document retrieval |
-| `hybrid_search` | Hybrid | Questions requiring both graph and vector information |
+| `disease_info` | Graph | Symptoms, risk factors, complications, tests or treatments |
+| `shared_diseases` | Graph | Diseases sharing symptoms |
+| `disease_comparison` | Graph | Comparing two diseases |
+| `semantic_search` | Vector | General questions needing document retrieval |
+| `hybrid_search` | Hybrid | Questions needing both graph and vector information |
 | `unknown` | None | Unsupported or unrelated questions |
 
-The router extracts:
-
-- `disease_name`
-- `second_disease_name`
-- `symptom_name`
-- `relation`
-- `retrieval_type`
-- `confidence`
-
-The router uses a structured response schema to ensure consistent output.
-
-**Important:** The `hybrid_search` intent is defined in the routing schema, but its actual retrieval implementation is still pending.
+Extracted fields: `disease_name`, `second_disease_name`, `symptom_name`, `relation`, `retrieval_type`, `confidence`.
 
 ### 3.6 Dispatcher
 
 **File:** `src/Query_Router/dispatcher.py`
 
-The Dispatcher connects the Query Router with the existing retrieval functions.
+Calls the router, then the matching retrieval function, and returns:
 
-Its main responsibility is to:
+```python
+{
+    "intent": "...",
+    "retrieval_type": "...",
+    "relation": "...",       # used to label graph results
+    "results": [...]
+}
+```
 
-1. Receive a user question.
-2. Send it to the Gemini Query Router.
-3. Read the returned intent and extracted entities.
-4. Call the appropriate Graph or Vector retrieval function.
-5. Return the retrieved results.
+Unsupported or incomplete requests return `{"error": ...}` or `{"intent": "unknown", "message": ...}`.
 
-Current routing logic:
+### 3.7 Hybrid Retrieval and Result Fusion
 
-| Intent | Function |
-|---|---|
-| `disease_info` | `retrieve_disease_info()` |
-| `shared_diseases` | `find_shared_diseases()` |
-| `disease_comparison` | `compare_diseases()` |
-| `semantic_search` | `search_chunks()` |
-| `unknown` | Returns an unsupported-query message |
+**Files:** `src/hybrid/hybrid_retrieval.py`, `src/hybrid/rrf.py`
 
-The Dispatcher has been implemented and tested with the supported retrieval routes.
+`hybrid_retrieve(question, route, top_k=12, vector_k=5, per_relation=5)`:
+
+1. Retrieves graph records for the detected disease across all five relations (symptoms, risk factors, complications, tests, treatments). Each record is tagged with its `relation`.
+2. Retrieves the top vector chunks for the same question.
+3. Fuses both ranked lists with **Reciprocal Rank Fusion** (`k=60`). RRF uses ranks only, which makes it possible to combine graph results (no distance) with vector results.
+4. Removes duplicates and keeps the top-K items.
+
+If one source fails or returns nothing, the other source is still used. If no disease name was detected, only vector results are returned.
+
+### 3.8 Context Builder
+
+**File:** `src/generation/context_builder.py`
+
+`build_context(dispatch_result)` turns any dispatcher result into:
+
+```python
+{"text": "...", "sources": [{"name": "...", "url": "..."}], "has_evidence": True}
+```
+
+- Detects each result type (disease info, shared diseases, comparison, document chunk) and formats it with section and evidence.
+- Groups graph records by relation, so hybrid results get labels such as "Symptom" and "Risk factor".
+- **Groups similar symptom wordings in comparisons** (for example "Coughing" and "Frequent coughing", or "Chest tightness" and "Tightness in your chest") so they are not shown as differences between diseases.
+- Removes duplicates, limits graph items per relation, and shortens long chunks (1500 characters).
+- Builds the source list from retrieved data only (deduplicated by URL).
+- `has_evidence` is `False` when nothing was retrieved, so the LLM is not called.
+
+### 3.9 Answer Generation
+
+**File:** `src/generation/answer_generator.py`
+
+`generate_answer(question, dispatch_result)` returns:
+
+```python
+{
+    "answer": "...",
+    "sources": [{"name": "...", "url": "..."}],
+    "insufficient_context": False,
+    "status": "ok"   # ok | insufficient | out_of_scope | error
+}
+```
+
+- The prompt instructs Gemini to use only the provided context, admit when the context is insufficient, avoid diagnosis, avoid adding facts, and never write URLs.
+- Out-of-scope questions and empty retrieval never reach the LLM.
+- Temporary Gemini failures (503, rate limits, dropped connections) are retried with growing waits.
+- The model is configurable with `GEMINI_MODEL` in `.env`.
+
+### 3.10 Pipeline
+
+**File:** `src/pipeline.py`
+
+`answer_question(question)` runs routing → retrieval → context → generation and never raises (errors become a readable result). Graph-only routes (`disease_comparison`, `shared_diseases`) return no source URLs, so the pipeline adds a few document excerpts for the diseases involved. This gives the model text evidence and gives the user real source links. The router call is retried on temporary failures.
+
+### 3.11 Web Interface
+
+**File:** `app.py` (Streamlit)
+
+- Chat-style interface with example questions in the sidebar.
+- Shows the answer, source links, and an expandable "How this answer was found" section with the detected intent and the exact context sent to the model.
 
 ---
 
 ## 4. Project Structure
 
-Current relevant project structure:
-
 ```text
 healthcare_graph_rag/
 │
+├── app.py                      # Streamlit UI
 ├── src/
+│   ├── pipeline.py             # Single entry point: answer_question()
+│   │
 │   ├── graph/
 │   │   └── graph_retrieval.py
 │   │
-│   ├── vector/
-│   │   ├── chunking.py
+│   ├── Vector/
+│   │   ├── chunks.py
 │   │   ├── embeddings.py
 │   │   └── vector_search.py
 │   │
-│   └── Query_Router/
-│       ├── QueryRoute.py
-│       ├── Query_Route_Schema.py
-│       └── dispatcher.py
+│   ├── Query_Router/
+│   │   ├── QueryRoute.py
+│   │   ├── Query_Route_Schema.py
+│   │   └── dispatcher.py
+│   │
+│   ├── hybrid/
+│   │   ├── hybrid_retrieval.py
+│   │   └── rrf.py
+│   │
+│   ├── generation/
+│   │   ├── context_builder.py
+│   │   └── answer_generator.py
+│   │
+│   └── healthcare_graph_rag/   # Data preparation and graph building scripts
+│
+├── tests_manual/
+│   └── try_generation.py       # Offline generation tests (no database needed)
 │
 ├── database/
+│   ├── constraints.cypher
+│   ├── schema.cypher
 │   └── chroma_db/
 │
-├── .env
-├── .gitignore
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── .env.example
+├── pyproject.toml
 └── README.md
 ```
 
-Some data preparation and database construction files may exist in additional project directories.
+Folder names are case-sensitive on Linux and macOS: use `src/Vector` and `src/Query_Router` exactly.
 
 ---
 
@@ -253,20 +262,7 @@ Some data preparation and database construction files may exist in additional pr
 
 ### 5.1 Requirements
 
-The project uses Python and the following main packages:
-
-```text
-neo4j
-chromadb
-sentence-transformers
-google-genai
-pydantic
-python-dotenv
-```
-
-The project uses `uv` for dependency management.
-
-Install dependencies using:
+Python with `uv`. Main packages: `neo4j`, `chromadb`, `sentence-transformers`, `google-genai`, `pydantic`, `python-dotenv`, `streamlit`.
 
 ```bash
 uv sync
@@ -274,85 +270,68 @@ uv sync
 
 ### 5.2 Environment Variables
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env` in the project root and fill it in:
 
 ```env
 NEO4J_URI=neo4j://127.0.0.1:7687
 NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=12345678
+NEO4J_PASSWORD=your_neo4j_password
 
 GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-**Important:**
+- Use the password of your local Neo4j database, not an Aura account password.
+- Get the Gemini key from Google AI Studio. If a model name stops working, choose a current one from AI Studio and update `GEMINI_MODEL`.
+- Never commit `.env`.
 
-- Use the Neo4j database credentials, not the Neo4j Aura account password.
-- Obtain the Gemini API key from Google AI Studio.
-- Never commit the `.env` file to GitHub.
-- The Neo4j instance must be accessible.
-- The ChromaDB database must already be created and populated before running vector retrieval.
+### 5.3 Database Setup
 
-### 5.3 Database Requirements
+**Neo4j** (the graph is stored in the Neo4j server, not in git, so each developer builds a local copy):
 
-Before running the retrieval pipeline, ensure that:
+1. Install and start Neo4j Desktop, and create an instance.
+2. Run `database/constraints.cypher` in Neo4j Query.
+3. Build the graph from the processed extraction data (run from the project root):
 
-1. The Neo4j Knowledge Graph has been created and populated.
-2. The ChromaDB collection `healthcare_chunks` exists.
-3. The ChromaDB persistence directory is available at:
-
-```text
-database/chroma_db/
+```bash
+uv run python src/healthcare_graph_rag/build_graph.py
 ```
-or run 
+
+4. Verify in Neo4j Query:
+
+```cypher
+MATCH (n) RETURN labels(n) AS label, count(*) AS total
+```
+
+**ChromaDB:** the collection `healthcare_chunks` must exist in `database/chroma_db/`. If it is missing, build it with:
+
 ```bash
 uv run python -m src.Vector.embeddings
 ```
-
-4. The embedding model can be downloaded or loaded locally.
 
 ---
 
 ## 6. How to Run the Project
 
-Run commands from the project root directory.
+Run all commands from the project root.
 
-### 6.1 Run Graph Retrieval
-
-```bash
-uv run python -m src.graph.graph_retrieval
-```
-
-This runs the Graph Retrieval module and its interactive menu, if the main menu is retained.
-
-### 6.2 Run Vector Retrieval
-
-```bash
-uv run python -m src.vector.vector_search
-```
-
-Enter a healthcare question to retrieve the most relevant chunks.
-
-### 6.3 Run Query Router
-
-```bash
-uv run python -m src.Query_Router.QueryRoute
-```
-
-Enter a question to see the router's classification and extracted entities.
-
-### 6.4 Run the Dispatcher
-
-```bash
-uv run python -m src.Query_Router.dispatcher
-```
-
-Enter a question to execute the routing and retrieval pipeline.
+| What | Command |
+|---|---|
+| Web interface | `uv run streamlit run app.py` |
+| Full pipeline in the terminal | `uv run python -m src.pipeline` |
+| Answer generation only | `uv run python -m src.generation.answer_generator` |
+| Hybrid retrieval only | `uv run python -m src.hybrid.hybrid_retrieval` |
+| Dispatcher (retrieval only) | `uv run python -m src.Query_Router.dispatcher` |
+| Query Router only | `uv run python -m src.Query_Router.QueryRoute` |
+| Graph retrieval menu | `uv run python -m src.graph.graph_retrieval` |
+| Vector retrieval | `uv run python -m src.Vector.vector_search` |
+| Offline generation tests | `uv run python -m tests_manual.try_generation` |
 
 ---
 
 ## 7. Testing
 
-The Query Router was tested using representative questions for its supported intents.
+### Routing
 
 | Example Question | Expected Intent |
 |---|---|
@@ -363,59 +342,45 @@ The Query Router was tested using representative questions for its supported int
 | Explain Asthma and how it affects the respiratory system | `hybrid_search` |
 | What is the best programming language? | `unknown` |
 
-All seven routing tests passed before the removal of the `symptom_diseases` intent. After that change, the affected routing cases should be re-tested.
+The routing cases should be re-tested after any change to the router prompt or schema.
 
-Graph and Vector retrieval were also tested independently, and the Dispatcher was tested for the implemented routing paths.
+### Generation
+
+`tests_manual/try_generation.py` checks the context builder and the answer generator with fake retrieval data in each result shape, plus the empty-result and out-of-scope cases.
+
+| Scenario | Expected behaviour |
+|---|---|
+| Normal question with evidence | Grounded answer with source links |
+| Comparison | Similar symptom wordings grouped; "recorded only for" never claims absence in reality |
+| Empty retrieval | "Not enough information" message, no LLM call |
+| Unrelated question | Out-of-scope message, no LLM call |
+| Evidence without URL | No invented source |
+| Gemini temporarily unavailable | Retries, then a readable error instead of a crash |
 
 ---
 
 ## 8. Current Limitations
 
-The current implementation has some limitations:
+- The knowledge graph covers only 10 diseases, and graph queries match disease names exactly (for example "COPD", not "chronic obstructive pulmonary disease").
+- Graph data quality: some symptoms appear with several wordings, and a few items extracted as symptoms are actually warning signs or emergency advice (for example "Fever" and "Trouble catching your breath or talking" for COPD). The context builder groups similar wordings, but the real fix belongs in the entity extraction step.
+- `find_shared_diseases` and `compare_diseases` return no source URLs, so the pipeline adds supporting document excerpts.
+- Hybrid retrieval uses the first disease detected by the router, so it targets single-disease questions.
+- RRF fuses ranked lists by position only. Graph and vector results rarely overlap, so in practice it interleaves the two sources.
+- Router confidence is model-reported and not calibrated.
+- Gemini can return temporary 503 or rate-limit errors; retries reduce but do not remove them.
+- There is no automated evaluation yet.
+- The system is a research prototype and must not be used for diagnosis or treatment decisions.
 
-- Hybrid retrieval is not implemented yet.
-- The system retrieves information but does not generate a final natural-language answer.
-- Query Router confidence is model-reported and not calibrated.
-- Exact entity names in Graph queries may fail when user terminology differs from stored terminology.
-- Retrieval ranking and result fusion have not been implemented.
-- There is no complete evaluation framework for retrieval quality and answer faithfulness yet.
-- The system is a research prototype and should not be used for
+---
 
-## 11. Next Steps for the Next Developer
+## 9. Next Steps
 
-Continue the development from the current implementation. The following tasks should be completed in order:
-
-### 1. Implement Hybrid Retrieval
-- Combine Neo4j Graph Retrieval and ChromaDB Vector Retrieval.
-- Retrieve structured relationships and relevant text chunks for the same query.
-- Preserve evidence and source metadata from both databases.
-- Handle cases where one retrieval source returns no results.
-
-### 2. Implement Result Fusion and Ranking
-- Combine Graph and Vector results.
-- Apply Reciprocal Rank Fusion (RRF) to rank the retrieved results.
-- Remove duplicate or redundant information.
-- Support configurable Top-K results.
-
-### 3. Build the Context Builder
-- Prepare the retrieved results in a structured context.
-- Include relevant text, entities, relationships, evidence, and source URLs.
-- Ensure the context is organized and ready for the LLM.
-
-### 4. Implement Answer Generation
-- Integrate Gemini to generate answers based on the retrieved context.
-- Provide clear answers grounded in the retrieved information.
-- Include references and source URLs.
-- Handle insufficient or missing information without generating unsupported answers.
-
-### 5. Evaluate the Complete RAG Pipeline
-- Test Graph, Vector, and Hybrid Retrieval.
-- Evaluate retrieval quality using Recall@K, Precision@K, MRR, and nDCG.
-- Evaluate generated answers for faithfulness and relevance.
-- Compare different retrieval configurations and Top-K values.
-
-
-
-**Starting Point:** Begin with Hybrid Retrieval using the existing Graph Retrieval, Vector Retrieval, and Query Dispatcher modules. Do not rebuild the existing databases or retrieval components unless a specific issue requires it.
-
-**Expected Final Outcome:** A complete Healthcare Graph RAG pipeline that understands user questions, retrieves relevant information from both Neo4j and ChromaDB, combines the retrieved evidence, and generates grounded answers using Gemini.
+1. **Evaluate the complete pipeline.**
+   - Build a test set of 10 to 15 questions covering answerable, partially answerable, unanswerable and out-of-scope cases.
+   - Evaluate retrieval with Recall@K, Precision@K, MRR and nDCG.
+   - Evaluate generated answers for faithfulness and relevance.
+   - Compare different Top-K values and retrieval configurations.
+2. **Improve graph data quality**: normalize similar entity names and avoid extracting warning signs as symptoms.
+3. **Expand coverage** beyond the current 10 diseases, and add name matching for synonyms and abbreviations.
+4. **Return source URLs from the comparison and shared-disease graph queries** so supporting documents are not needed.
+5. **Support multi-disease hybrid questions** and cross-source de-duplication in RRF.

@@ -1,4 +1,3 @@
-
 from src.Query_Router.QueryRoute import route_query
 
 from src.graph.graph_retrieval import (
@@ -6,6 +5,8 @@ from src.graph.graph_retrieval import (
     find_shared_diseases,
     compare_diseases
 )
+
+from src.hybrid.hybrid_retrieval import hybrid_retrieve
 
 from src.Vector.vector_search import search_chunks
 
@@ -57,6 +58,12 @@ def dispatch_query(question):
             top_k=3
         )
 
+    elif route.intent == "hybrid_search":
+
+        # No disease name is fine: hybrid_retrieve skips the graph
+        # and still returns vector results.
+        results = hybrid_retrieve(question, route)
+
     elif route.intent == "unknown":
 
         return {
@@ -74,6 +81,7 @@ def dispatch_query(question):
     return {
         "intent": route.intent,
         "retrieval_type": route.retrieval_type,
+        "relation": route.relation,
         "results": results
     }
 
