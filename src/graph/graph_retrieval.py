@@ -215,9 +215,8 @@ def main():
         print("\n========== Graph Retrieval ==========")
 
         print("1. Retrieve Disease Information")
-        print("2. Find Diseases by Symptom")
-        print("3. Find Diseases with Shared Symptoms")
-        print("4. Compare Two Diseases")
+        print("2. Find Diseases with Shared Symptoms")
+        print("3. Compare Two Diseases")
         print("0. Exit")
 
         choice = input("\nChoose an option: ").strip()
@@ -234,21 +233,15 @@ def main():
             results = retrieve_disease_info(disease, relation)
             display_results(results)
 
+
         elif choice == "2":
-
-            symptom = input("Enter symptom name: ").strip()
-
-            results = find_diseases_by_symptom(symptom)
-            display_results(results)
-
-        elif choice == "3":
 
             disease = input("Enter disease name: ").strip()
 
             results = find_shared_diseases(disease)
             display_results(results)
 
-        elif choice == "4":
+        elif choice == "3":
 
             disease1 = input("Enter first disease: ").strip()
             disease2 = input("Enter second disease: ").strip()
