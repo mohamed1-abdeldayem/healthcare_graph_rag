@@ -15,8 +15,8 @@ EXAMPLES = [
     "What are the risk factors for Stroke?",
     "Compare Asthma and COPD",
     "Which diseases share symptoms with Pneumonia?",
-    "Why do I feel difficulty breathing?",
-    "Explain Asthma and how it affects the respiratory system",
+    "What causes difficulty breathing?",
+    "Explain COPD using its recorded risk factors and medical document descriptions",
 ]
 
 STATUS_NOTES = {
@@ -48,9 +48,6 @@ def render_entry(entry: dict) -> None:
         with st.expander("How this answer was found"):
             st.write(f"Detected intent: `{entry['intent']}` "
                      f"(retrieval: `{entry['retrieval_type']}`)")
-            if entry["enriched"]:
-                st.caption("Document excerpts were added to the graph results "
-                           "to provide supporting text and source links.")
             if entry["context"]:
                 st.text(entry["context"])
             else:

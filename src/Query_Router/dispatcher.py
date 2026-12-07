@@ -25,7 +25,7 @@ def dispatch_query(question):
     if route.intent == "disease_info":
 
         if not route.disease_name or not route.relation:
-            return {"error": "Missing disease name or relation"}
+            return search_chunks(question, top_k=3)
 
         results = retrieve_disease_info(
             route.disease_name,
@@ -35,7 +35,7 @@ def dispatch_query(question):
     elif route.intent == "shared_diseases":
 
         if not route.disease_name:
-            return {"error": "Missing disease name"}
+            return search_chunks(question, top_k=3)
 
         results = find_shared_diseases(
             route.disease_name
@@ -44,7 +44,7 @@ def dispatch_query(question):
     elif route.intent == "disease_comparison":
 
         if not route.disease_name or not route.second_disease_name:
-            return {"error": "Missing disease names"}
+            return search_chunks(question, top_k=3)
 
         results = compare_diseases(
             route.disease_name,

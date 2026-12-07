@@ -85,26 +85,40 @@ def _response(answer, sources=None, insufficient=False, status="ok"):
 def generate_answer(question: str, dispatch_result: dict) -> dict:
     # Cases the dispatcher already decided
     if dispatch_result.get("intent") == "unknown":
-        return _response(dispatch_result.get("message", INSUFFICIENT_MESSAGE),
+        return _response(dispatch_result.get("message", ""),
                          insufficient=True, status="out_of_scope")
     if "error" in dispatch_result:
-        return _response(INSUFFICIENT_MESSAGE, insufficient=True, status="error")
+        return _response(dispatch_result["error"], insufficient=True, status="error")
 
     ctx = build_context(dispatch_result)
+    print("\n========== DEBUG CONTEXT ==========")
+    print(ctx["text"])
+
+    print("\n========== DEBUG SOURCES ==========")
+    print(ctx["sources"])
+
+    print("\n========== HAS EVIDENCE ==========")
+    print(ctx["has_evidence"])
     if not ctx["has_evidence"]:
-        return _response(INSUFFICIENT_MESSAGE, insufficient=True, status="insufficient")
+        return _response(dispatch_result.get("message", ""), insufficient=True, status="insufficient")
 
     prompt = PROMPT.format(marker=NO_ANSWER_MARKER, question=question, context=ctx["text"])
     try:
         response = _call_gemini(prompt)
+        print("\n========== GEMINI RAW RESPONSE ==========")
+        print(repr(response.text))
     except Exception as exc:  # still failing after retries, or a non-temporary error
         print(f"Gemini call failed: {exc}")
-        return _response("The answer service is unavailable right now. Please try again in a moment.",
-                         insufficient=True, status="error")
+        return _response(dispatch_result.get("message", ""), insufficient=True, status="error")
 
     answer = (response.text or "").strip()
     if not answer or NO_ANSWER_MARKER in answer:
-        return _response(INSUFFICIENT_MESSAGE, insufficient=True, status="insufficient")
+        return _response(
+        dispatch_result.get("message", ""),
+        sources=ctx["sources"],
+        insufficient=True,
+        status="insufficient"
+      )
 
     return _response(answer, sources=ctx["sources"])
 

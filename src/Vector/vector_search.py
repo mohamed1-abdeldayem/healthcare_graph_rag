@@ -12,8 +12,17 @@ CHROMA_PATH = BASE_DIR / "database" / "chroma_db"
 
 # Load embedding model
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-model = SentenceTransformer(MODEL_NAME)
 
+# lazey load the model to avoid unnecessary loading during pipeline execution
+model = None
+
+def get_model():
+    global model
+    if model is None:
+        print(f"Loading embedding model: {MODEL_NAME}")
+        model = SentenceTransformer(MODEL_NAME)
+        print("Model loaded successfully.")
+    return model
 
 # Connect to ChromaDB
 client = chromadb.PersistentClient(
@@ -31,9 +40,9 @@ def clean_query(query):
 
 def search_chunks(question, top_k=3):
     """Retrieve the most relevant chunks for a question."""
-
+    embedding_model = get_model()
     # Convert question into embedding
-    question_embedding = model.encode(
+    question_embedding = embedding_model.encode(
         clean_query(question),
         normalize_embeddings=True
     ).tolist()

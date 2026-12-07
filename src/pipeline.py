@@ -1,105 +1,195 @@
-"""Single entry point: question -> routing -> retrieval -> answer.
+"""
+Main Pipeline:
+Question -> Routing -> Retrieval -> Context Building -> Answer Generation
 
-Used by the Streamlit UI (app.py) and the terminal runner, so both
-behave exactly the same.
+Used by the Streamlit UI (app.py) and terminal runner.
+Both use the same pipeline.
 """
 
 import time
+import logging
 
 from src.generation.answer_generator import generate_answer
 from src.generation.context_builder import build_context
 from src.Query_Router.dispatcher import dispatch_query
-from src.Vector.vector_search import search_chunks
 
-# Graph-only routes return no source URLs, so we add a few document
-# excerpts for the diseases involved. This gives the model text evidence
-# and gives the user real source links.
-GRAPH_ONLY_INTENTS = {"disease_comparison", "shared_diseases"}
-CHUNKS_PER_DISEASE = 2
-MAX_DISEASES = 2
 
-# Temporary failures worth retrying (busy model, rate limit, dropped connection)
-TRANSIENT = ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED",
-             "SSL", "EOF", "timed out", "Connection reset")
+# =========================
+# Logging Configuration
+# =========================
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S"
+)
+
+logger = logging.getLogger(__name__)
+
+
+# =========================
+# Retry Configuration
+# =========================
+
+TRANSIENT = (
+    "503",
+    "UNAVAILABLE",
+    "429",
+    "RESOURCE_EXHAUSTED",
+    "SSL",
+    "EOF",
+    "timed out",
+    "Connection reset"
+)
 
 
 def _with_retry(fn, *args, attempts=5, delay=3):
-    """Call fn, retrying temporary failures: waits 3s, 6s, 9s, 12s."""
+    """
+    Retry temporary failures.
+
+    Waits:
+    3, 6, 9, 12 seconds between attempts.
+    """
+
     for attempt in range(attempts):
+
         try:
+            logger.info(
+                "Executing %s | Attempt %s/%s",
+                fn.__name__,
+                attempt + 1,
+                attempts
+            )
+
             return fn(*args)
+
         except Exception as exc:
-            retryable = any(marker in str(exc) for marker in TRANSIENT)
-            if attempt == attempts - 1 or not retryable:
+
+            retryable = any(
+                marker.lower() in str(exc).lower()
+                for marker in TRANSIENT
+            )
+
+            if not retryable or attempt == attempts - 1:
+
+                logger.exception(
+                    "%s failed. Retryable=%s",
+                    fn.__name__,
+                    retryable
+                )
+
                 raise
+
             wait = delay * (attempt + 1)
-            print(f"Service busy, retrying in {wait}s...")
+
+            logger.warning(
+                "%s failed temporarily: %s | Retrying in %s seconds",
+                fn.__name__,
+                exc,
+                wait
+            )
+
             time.sleep(wait)
 
 
-def _disease_names(dispatched: dict) -> list:
-    names = []
-    for record in dispatched.get("results") or []:
-        if not isinstance(record, dict):
-            continue
-        if "disease1" in record:  # comparison
-            names += [record.get("disease1"), record.get("disease2")]
-        elif "related_disease" in record:  # shared symptoms
-            names.append(record.get("disease"))
-    unique = []
-    for name in names:
-        if name and name not in unique:
-            unique.append(name)
-    return unique[:MAX_DISEASES]
-
-
-def _supporting_chunks(disease: str) -> list:
-    try:
-        chunks = search_chunks(f"{disease} symptoms", top_k=8)
-    except Exception as exc:
-        print(f"Supporting search failed for '{disease}': {exc}")
-        return []
-    own = [c for c in chunks if (c.get("metadata") or {}).get("disease") == disease]
-    return own[:CHUNKS_PER_DISEASE]
-
-
-def _add_supporting_documents(dispatched: dict) -> tuple:
-    """Returns (dispatch_result, was_enriched)."""
-    if dispatched.get("intent") not in GRAPH_ONLY_INTENTS:
-        return dispatched, False
-
-    extra = []
-    for disease in _disease_names(dispatched):
-        extra += _supporting_chunks(disease)
-    if not extra:
-        return dispatched, False
-
-    enriched = {**dispatched, "results": list(dispatched["results"]) + extra}
-    return enriched, True
-
+# =========================
+# Main Pipeline
+# =========================
 
 def answer_question(question: str) -> dict:
-    """Never raises. Returns everything the UI or terminal needs."""
-    try:
-        dispatched = _with_retry(dispatch_query, question)
-        dispatched, enriched = _add_supporting_documents(dispatched)
+    """
+    Run the complete RAG pipeline.
 
-        result = generate_answer(question, dispatched)
-        context = build_context(dispatched)["text"] if "results" in dispatched else ""
+    Returns:
+        question
+        result
+        intent
+        retrieval_type
+        context
+    """
+
+    start_time = time.time()
+
+    logger.info("=" * 60)
+    logger.info("New question received")
+    logger.info("Question: %s", question)
+
+    try:
+
+        # 1. Query Routing + Retrieval
+        logger.info("Step 1: Starting query routing and retrieval")
+
+        dispatched = _with_retry(
+            dispatch_query,
+            question
+        )
+
+        intent = dispatched.get("intent", "-")
+        retrieval_type = dispatched.get("retrieval_type", "-")
+        results = dispatched.get("results") or []
+
+        logger.info(
+            "Retrieval completed | Intent=%s | Type=%s | Results=%s",
+            intent,
+            retrieval_type,
+            len(results)
+        )
+
+        # 2. Context Building
+        logger.info("Step 2: Building context")
+
+        context_data = build_context(dispatched) if "results" in dispatched else {}
+        context = context_data.get("text", "")
+
+        logger.info(
+            "Context building completed | Context length=%s characters",
+            len(context)
+        )
+
+        # 3. Answer Generation
+        logger.info("Step 3: Generating answer")
+
+        result = generate_answer(
+            question,
+            dispatched
+        )
+
+        logger.info("Answer generation completed")
+
+        # 4. Final Result
+        elapsed_time = round(time.time() - start_time, 2)
+
+        logger.info(
+            "Pipeline completed successfully | Duration=%s seconds",
+            elapsed_time
+        )
+
+        logger.info("=" * 60)
 
         return {
             "question": question,
-            "result": result,  # answer, sources, insufficient_context, status
-            "intent": dispatched.get("intent", "-"),
-            "retrieval_type": dispatched.get("retrieval_type", "-"),
+            "result": result,
+            "intent": intent,
+            "retrieval_type": retrieval_type,
             "context": context,
-            "enriched": enriched,
         }
-    except Exception as exc:  # Neo4j down, Chroma missing, Gemini quota...
+
+    except Exception as exc:
+
+        elapsed_time = round(time.time() - start_time, 2)
+
+        logger.exception(
+            "Pipeline failed | Duration=%s seconds | Error=%s",
+            elapsed_time,
+            exc
+        )
+
+        logger.info("=" * 60)
+
         return {
             "question": question,
             "result": {
-                "answer": f"Could not run the pipeline: {exc}",
+                "answer": "Sorry, something went wrong while processing your question.",
                 "sources": [],
                 "insufficient_context": True,
                 "status": "error",
@@ -107,22 +197,44 @@ def answer_question(question: str) -> dict:
             "intent": "-",
             "retrieval_type": "-",
             "context": "",
-            "enriched": False,
         }
 
 
+# =========================
+# Terminal Runner
+# =========================
+
 def main():
-    question = input("\nEnter your question: ")
+
+    question = input("\nEnter your question: ").strip()
+
+    if not question:
+        logger.warning("Empty question received")
+        print("Please enter a valid question.")
+        return
+
     out = answer_question(question)
     result = out["result"]
 
     print("\n========== Answer ==========")
     print(result["answer"])
-    print("\nSources:")
-    for source in result["sources"]:
-        print(f"- {source['name']}: {source['url']}")
-    if not result["sources"]:
-        print("(none available)")
+
+    print("\n========== Sources ==========")
+
+    for source in result.get("sources", []):
+
+        print(
+            f"- {source.get('name', 'Unknown source')}: "
+            f"{source.get('url', 'No URL')}"
+        )
+
+    if not result.get("sources"):
+        print("(No sources available)")
+
+    print("\n========== Pipeline Info ==========")
+    print(f"Intent: {out['intent']}")
+    print(f"Retrieval Type: {out['retrieval_type']}")
+    print(f"Status: {result.get('status', 'unknown')}")
 
 
 if __name__ == "__main__":
