@@ -9,12 +9,15 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "certifi>=2026.11.20",
+    "chromadb>=1.5.9",
     "google-genai>=3.7.0",
     "lxml>=6.2.1",
     "neo4j>=6.4.1",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
 ]
 
 [project.scripts]
